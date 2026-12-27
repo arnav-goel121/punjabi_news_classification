@@ -1,0 +1,5 @@
+model,best settings,CV F1 before tuning,CV F1 after tuning
+K-NN,"{'metric': 'cosine', 'n_neighbors': 15, 'weights': 'distance'}",0.8925415339972789,0.9083881487273668
+Naive Bayes,{'alpha': 0.1},0.9135212333939838,0.9219612760001599
+Decision Tree,"{'criterion': 'gini', 'max_depth': None, 'min_samples_leaf': 1}",0.8134632989651797,0.8134632989651797
+Random Forest,"{'max_features': 'log2', 'min_samples_leaf': 1, 'n_estimators': 300}",0.878375662019766,0.9075829529940472

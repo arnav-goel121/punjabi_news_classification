@@ -1,0 +1,16 @@
+# Notebooks
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.18.0
+scikit-learn==1.9.0
+matplotlib==3.11.1
+nltk==3.10.3
+
+# Running notebooks
+ipykernel==7.3.0
+nbconvert==7.17.1
+
+# Scrapers
+requests==2.34.2
+beautifulsoup4==4.15.0
+tqdm==4.70.0

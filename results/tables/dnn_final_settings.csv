@@ -1,0 +1,2 @@
+layers,neurons,activation,lr,batch_size,optimizer,beta,method,epochs,l1,l2,dropout_rate,patience
+1,128,relu,0.0001,16,adam,0.9,he,80,0,0,1,5

@@ -35,18 +35,77 @@ Bag of Words, word TF-IDF and character TF-IDF are compared first. Then four mod
 - The gradient check passes for all four activations.
 - Tanh, ReLU and Leaky ReLU are about equal. Sigmoid hardly learns in 40 epochs. Xavier and He are equal. Random x 0.01 does not learn.
 
+### Notebook 04: optimizers (Task 6)
+- `optimizers.py` has the update rules, using the formulas of our lecture (Deep Learning-V). `dnn.py` has the functions of notebook 03. Only `training()` is changed: it takes `optimizer`, `beta` and `seed_value`, and returns the weights, the history and the cost of each batch.
+- Every learning rate was selected by the lowest validation loss. Each run has 40 epochs, and SGD has 10.
+
+| Optimizer | Learning rate | Batch size | Lowest validation loss (epoch) | Accuracy at that epoch | Last validation loss |
+|---|---|---|---|---|---|
+| Batch GD | 1 | 5,250 | 1.417 (29) | 0.541 | 1.462 |
+| SGD | 0.005 | 1 | 0.209 (8) | 0.932 | 0.224 |
+| Mini-batch GD | 0.2 | 64 | 0.198 (18) | 0.932 | 0.217 |
+| Momentum | 0.1 | 64 | 0.204 (24) | 0.931 | 0.213 |
+| RMSProp | 0.001 | 64 | 0.192 (4) | 0.929 | 0.597 |
+| Adam | 0.0001 | 64 | 0.188 (22) | 0.928 | 0.203 |
+
+- All except Batch GD are about equal in accuracy. They differ in speed and stability.
+- Batch GD needs more epochs: it reaches 0.932 after 600 (learning rate 0.5).
+- RMSProp overfits quickly with 0.001. Its saved weights are from epoch 40, not from its best epoch.
+- The lecture's Adam has no bias correction. With it, the lowest validation loss is the same (0.187).
+
+### Notebook 05: DNN tuning (Task 7)
+- Our own search: 60 random combinations, then the best five again with three seeds, then one setting changed at a time.
+- **Best network:** 1 hidden layer, 128 ReLU neurons, He, Adam with learning rate 0.0001, batch size 16, about 30 epochs. Average of three seeds: validation loss 0.182, accuracy 0.932.
+- The ten best combinations are about equal. More layers make it worse (loss 0.183 with one, 0.218 with four). 50, 100 and 200 epochs are all too many.
+- `optimizers.py` has a new `adam_fast`. It gives the same results as `adam` and is only used in the long searches.
+
+### Notebook 06: regularization (Task 8)
+- `dnn.py` now has L1, L2, inverted dropout and early stopping. The defaults still give the losses of notebook 03.
+
+| Method (average of three seeds) | Validation loss |
+|---|---|
+| None, 80 epochs | 0.258 |
+| L1 (lambda 0.0001), 80 epochs | 0.219 |
+| L2 (lambda 0.001), 80 epochs | 0.209 |
+| Dropout (keep 0.2), 80 epochs | 0.184 |
+| Early stopping only (patience 5), about 35 epochs | 0.182 |
+
+- All methods reduce overfitting, but none improves the best validation loss or the accuracy. The final network uses early stopping only.
+- `lambda` is divided by the batch size (16), as in the lecture formula, so these values are not the same as in other libraries.
+
+### Notebook 07: final evaluation (Task 9)
+Logistic Regression (C=10) and SVM (linear, C=3) were tuned with cross-validation. Then the test set was used once:
+
+| Model | Accuracy | Macro F1 | ROC-AUC | Mistakes | Training time |
+|---|---|---|---|---|---|
+| **DNN, best configuration** | **0.935** | **0.935** | **0.995** | 73 | 166 s |
+| DNN, Adam | 0.931 | 0.931 | 0.994 | 78 | 51 s |
+| Logistic Regression | 0.930 | 0.930 | 0.994 | 79 | 0.3 s |
+| DNN, Momentum | 0.924 | 0.925 | 0.993 | 85 | 31 s |
+| Naive Bayes | 0.924 | 0.924 | 0.993 | 86 | 0.01 s |
+| SVM | 0.919 | 0.919 | 0.987 | 91 | 1.2 s |
+| DNN, Mini-batch GD | 0.916 | 0.917 | 0.993 | 94 | 22 s |
+| DNN, RMSProp | 0.916 | 0.916 | 0.990 | 95 | 42 s |
+| Random Forest | 0.909 | 0.910 | 0.990 | 102 | 7 s |
+| K-NN | 0.900 | 0.901 | 0.987 | 112 | 0.01 s |
+| Decision Tree | 0.813 | 0.815 | 0.899 | 210 | 0.4 s |
+
+- The best DNN is about equal to the DNN with Adam, Logistic Regression and Naive Bayes. The 95% ranges are in `results/tables/final_accuracy_ranges.csv`.
+- **Mistakes:** 23 of the 73 are made by all 11 models. 22% of the headlines with 0 to 2 known words are wrong, and 3% of those with 9 or more. The most common mix-ups are Sports -> Entertainment, and Agriculture with Business.
+- **Mixed headlines** (strong words of two or more categories, 401 of 1,125): the best DNN has the highest accuracy, 0.930, but Logistic Regression has 0.925. This is only 2 headlines, so the DNN has no proven advantage.
+
 ## 3. Things to know before changing anything
 
-- **Do not use the test set until Task 9.** Every choice so far was made with cross-validation or the validation set.
+- **The test set has been used (Task 9). Do not change a model or a setting because of the test results.** Every choice was made with cross-validation or the validation set. If a new model is added later, say so in the report.
 - **Do not make a new split.** All models must use the same files in `data/processed/splits/`. The feature files have the same row order.
 - **DNN data shape:** each column is one headline, so `X_train` is `(2000, 5250)` and `Y_train` is `(5, 5250)`. This is the lab's convention.
 - **The leftover batch is skipped.** 5,250 / 64 leaves 2 headlines. When that tiny batch was used, the training loss jumped from 0.07 to more than 5.
 - **A learning rate of 0.5 was unstable** for the ReLU network with plain mini-batch updates.
 - **K-NN needs cosine distance.** Euclidean gives only about 0.6.
-- **The top four models are about equal.** The DNN is 4 headlines ahead of Random Forest out of 1,125. Do not write that one is clearly the best.
+- **Do not write that the DNN is clearly the best.** On the test set it is only 6 headlines ahead of Logistic Regression.
 
 ### Why the DNN does not win by a margin
-These numbers come from a separate check on the validation set and are not in a notebook:
+These numbers come from a separate check on the validation set, with the network of notebook 03, and are not in a notebook:
 - All models see the same 2,000 word scores. 73 of the DNN's 80 mistakes are also made by Random Forest, K-NN or Naive Bayes, and 33 by all three.
 - Those 33 headlines have about 4 known words each, against about 7 for headlines that all four models got right.
 - With fewer training headlines the DNN is behind Naive Bayes, and it catches up as the data grows (one run each): 1,312 headlines 0.889 against 0.910, 2,625 headlines 0.915 against 0.924, 5,250 headlines 0.929 against 0.917.
@@ -59,22 +118,27 @@ These numbers come from a separate check on the validation set and are not in a 
 
 ## 4. What is left
 
-**Task 6. Optimizers (next).** Write Batch GD, SGD, Mini-batch GD, Momentum, RMSProp and Adam from scratch. All must use the same architecture, starting weights and data split. Compare convergence, training time, number of updates, training and validation loss, performance and stability. An optimizer comparison plot is mandatory.
-- The submission needs a separate **optimization module**, so put the optimizers in a `.py` file (for example `optimizers.py`) and import it in `notebooks/04_optimizers.ipynb`.
-- Reuse the functions in notebook 03. Only `update_parameters` has to change.
-- Mini-batch GD is already done: it is the DNN of notebook 03.
-- SGD updates the weights 5,250 times in one epoch, so time one epoch before choosing the number of epochs.
-- Optimizers need different learning rates. Choose them on the validation set and report them.
+**Report** (not started). All the charts are in `results/figures/` and all the tables are in `results/tables/`. Credit the cleaning in `preprocessing/` and include the limitations of section 3.
 
-**Task 7. DNN tuning.** Our own search procedure, based on validation results: number of layers (try 1, 2 and 3 hidden layers), neurons, activation, learning rate, batch size and epochs. Learning rate and batch size plots are needed.
+**ZIP:** everything is ready except the report.
 
-**Task 8. Regularization.** L1, L2, inverted dropout and early stopping, compared with the network without regularization. Plot training and validation loss.
+| Deliverable | Where |
+|---|---|
+| Raw dataset | `data/raw/` |
+| Processed dataset | `data/processed/` |
+| Data collection code | `scrapers/` |
+| Preprocessing notebook | `notebooks/01_preprocessing.ipynb` |
+| ML notebook | `notebooks/02_ml_models.ipynb` |
+| DNN notebook | `notebooks/03_dnn_from_scratch.ipynb`, 05 and 06 |
+| Optimization module | `notebooks/optimizers.py`, `04_optimizers.ipynb` |
+| Experimental results | `results/`, `07_final_evaluation.ipynb` |
+| Report | **Missing** |
 
-**Task 9. Final evaluation.** All models on the same test set, once: accuracy, precision, recall, macro and weighted F1, confusion matrix, ROC-AUC where it applies, training time and inference time, in one comparison table. An ML against DNN plot is mandatory. Then an error analysis of misclassified headlines.
-- The assignment's sample table also lists Logistic Regression and SVM. They are not tuned yet.
-- Idea to try: a separate score for **mixed headlines**, which contain strong words from two or more categories, to see if the DNN handles them better. Decide the rule for "mixed" before looking at the model scores, and report the result whichever model wins. This has not been tested.
+**Mandatory plots:** optimizers (`optimizer_comparison.png`), overfitting (`overfitting_analysis.png`), activations (`activation_comparison.png`), ML against DNN (`ml_vs_dnn.png`). All done.
 
-**Report and ZIP:** raw dataset, processed dataset, data collection code, preprocessing notebook, ML notebook, DNN notebook, optimization module, experimental results and report.
+**Recommended in the PDF, not done:** the DNN with character TF-IDF. Word and character TF-IDF were compared only with the ML models (notebook 02). It can be done on the validation set, without the test set.
+
+**Idea for later:** a small application where a user pastes a headline and gets the category, with "not sure" for a low probability.
 
 **Rule:** TensorFlow, Keras, PyTorch, JAX and scikit-learn's `MLPClassifier` are not allowed for the DNN. scikit-learn is fine for the other models and for calculating scores.
 
@@ -88,37 +152,24 @@ The notebooks follow our lab sessions:
 
 ## 6. Prompt for a new Claude session
 
-Open the project folder in Claude Code, attach the assignment PDF and the lab notebook `NeuralNet.ipynb` (neither is in the repo), and paste this:
+Open the project folder in Claude Code, attach the assignment PDF (it is not in the repo), and paste this:
 
 ```text
 I am continuing a team mini project for UCS551: Punjabi News Classification.
-We classify Punjabi headlines into Agriculture, Business, Entertainment,
-Politics and Sports. Tasks 1 to 5 are done. I am working on Task 6 onwards.
+Tasks 1 to 9 are done. The report is left.
 
-First read HANDOFF.md and README.md, then notebooks/03_dnn_from_scratch.ipynb.
-Look at notebooks 01 and 02 when you need their details. I have attached the
-assignment PDF and our Neural Network lab notebook. If anything in HANDOFF.md
-disagrees with the PDF, follow the PDF and tell me.
+First read HANDOFF.md and README.md, then look at the notebooks and at
+results/tables and results/figures. The attached PDF has the highest priority.
 
 Rules:
-- Do not use the test set until the final evaluation (Task 9).
-- Use the existing split and feature files. Do not create new ones.
-- Do not change data/raw, scrapers, preprocessing or notebooks 01 to 03
-  without asking me.
-- Write the DNN and the optimizers with NumPy only. TensorFlow, Keras,
-  PyTorch, JAX and MLPClassifier are not allowed.
-- Follow the lab session style described in HANDOFF.md.
-- Do not commit or push unless I ask.
+- Do NOT commit, push or run any other git command without my approval.
+- The test set has been used. Do not change any model or setting because of the
+  test results.
+- Do not change the data, scrapers, preprocessing or finished notebooks without
+  asking me.
+- Take every number from the notebooks or results/tables. If models are about
+  equal, say so.
+- I am a beginner. Use simple words, so that I can defend it in a viva.
 
-How to work with me:
-- I am a beginner. Do one task at a time and explain it in simple words, so
-  that I can defend it in a viva.
-- Before you write code for a task, tell me the plan and wait for my approval.
-- Run the notebook and check the results and charts before you say it is done.
-  If a result looks strange, find the reason.
-- Report results honestly. If two models are about equal, say so.
-- When a task is finished, update the status in README.md and HANDOFF.md.
-
-Start with Task 6 (optimizers). Read the files, tell me in a few lines what you
-understood, and give me your plan for Task 6.
+Tell me the plan for the report and wait for my approval before you write it.
 ```

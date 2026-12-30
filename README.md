@@ -15,8 +15,8 @@ The goal is to predict the category of a Punjabi news headline: **Agriculture, B
 | 4 | K-NN, Naive Bayes, Decision Tree, Random Forest, with tuning | Done | `notebooks/02_ml_models.ipynb` |
 | 5 | Deep neural network from scratch | Done | `notebooks/03_dnn_from_scratch.ipynb` |
 | 6 | Six optimizers from scratch | Done | `notebooks/optimizers.py`, `notebooks/04_optimizers.ipynb` |
-| 7 | DNN hyperparameter tuning | **Next** | |
-| 8 | Regularization | To do | |
+| 7 | DNN hyperparameter tuning | Done | `notebooks/05_dnn_tuning.ipynb` |
+| 8 | Regularization | **Next** | |
 | 9 | Final evaluation on the test set, error analysis | To do | |
 | | Report | To do | |
 
@@ -36,6 +36,8 @@ The first four are about equal. The test set has not been used yet.
 
 **Optimizers (Task 6):** SGD, Mini-batch GD, Momentum, RMSProp and Adam all reach about 0.93 validation accuracy in 40 epochs. RMSProp and Adam get there fastest (best epoch 4). Batch GD makes only 40 updates in that time and stays at 0.75, but also reaches 0.93 when it gets 1000 epochs.
 
+**Tuning (Task 7):** the best settings found are one hidden layer of 128 neurons, Leaky ReLU, Xavier weights and Adam (learning rate 0.0001, batch size 16). Over three seeds the average validation accuracy is 0.931, against 0.929 for the basic network, so they are about equal. Using all 5,293 words in place of the 2,000 selected ones helped the DNN slightly more (0.936 against 0.929, same network).
+
 ## Setup
 
 Tested with Python 3.13 on Windows.
@@ -46,7 +48,7 @@ pip install -r requirements.txt
 
 ## Running the notebooks
 
-Open them in VS Code or Jupyter and run them in order. Notebooks 01 to 03 take about 3 to 4 minutes each. Notebook 04 takes about 30 minutes, because SGD is slow. The notebooks read files using `../data/...`, so they must run from inside the `notebooks/` folder. VS Code and Jupyter do this automatically.
+Open them in VS Code or Jupyter and run them in order. Notebooks 01 to 03 take about 3 to 4 minutes each. Notebooks 04 and 05 take about 30 minutes each, because they train many networks. The notebooks read files using `../data/...`, so they must run from inside the `notebooks/` folder. VS Code and Jupyter do this automatically.
 
 All outputs are already saved in the repo, so any notebook can also be run on its own.
 

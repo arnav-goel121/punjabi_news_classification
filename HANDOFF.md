@@ -53,6 +53,22 @@ Bag of Words, word TF-IDF and character TF-IDF are compared first. Then four mod
 - Batch GD is behind only because it makes 1 update per epoch. With 1000 epochs it reaches 0.934.
 - RMSProp and Adam overfit after about epoch 4. SGD is the least stable.
 
+### Notebook 05: tuning the DNN (Task 7)
+- Our own tuning procedure, 50 epochs per run, compared using the lowest validation loss. First one setting is changed at a time, then a random search with 30 combinations, then the top 3 are repeated with 3 seeds.
+- **Chosen:** 1 hidden layer of 128 neurons, Leaky ReLU, Xavier, Adam, learning rate 0.0001, batch size 16, about 33 epochs. Saved in `results/tables/dnn_best_settings.json`.
+
+| Network (average of 3 seeds) | Val loss | Val accuracy | Time for 50 epochs |
+|---|---|---|---|
+| Chosen | 0.182 | 0.931 | 60 s |
+| Search 1: 64 and 32 neurons, Tanh, Adam 0.0001, batch 16 | 0.183 | 0.932 | 30 s |
+| Basic: 128 and 64 neurons, ReLU, Adam 0.001, batch 64 | 0.187 | 0.929 | 19 s |
+| Search 3: 16 neurons, Tanh, Adam 0.001, batch 128 | 0.190 | 0.929 | 2 s |
+
+- **These four are about equal.** Do not write that tuning made the network clearly better.
+- The learning rate and optimizer matter the most. More hidden layers are slightly worse. With Adam, the activation and starting weights make no difference.
+- Longer training only overfits: with 200 epochs the validation loss rises from 0.18 to 0.50.
+- **Features for the DNN** (basic network, average of 3 seeds): 2,000 Chi-square words 0.929, all 5,293 words 0.936, characters 0.935. All words had a lower validation loss for every seed.
+
 ## 3. Things to know before changing anything
 
 - **Do not use the test set until Task 9.** Every choice so far was made with cross-validation or the validation set.
@@ -79,15 +95,19 @@ These numbers come from a separate check on the validation set and are not in a 
 
 ## 4. What is left
 
-**Task 7. DNN tuning (next).** Our own search procedure, based on validation results: number of layers (try 1, 2 and 3 hidden layers), neurons, activation, learning rate, batch size and epochs. Learning rate and batch size plots are needed. Notebook 04 has the training loop, which takes the optimizer as an input. Adam with learning rate 0.001 is a fast starting point.
+This list was checked against the assignment PDF.
 
-**Task 8. Regularization.** L1, L2, inverted dropout and early stopping, compared with the network without regularization. Plot training and validation loss.
+**Task 8. Regularization (next).** L1, L2, inverted dropout and early stopping, all from scratch, compared with the network without regularization. Use the training and validation loss curves to discuss overfitting and underfitting. A regularization comparison plot is needed.
 
 **Task 9. Final evaluation.** All models on the same test set, once: accuracy, precision, recall, macro and weighted F1, confusion matrix, ROC-AUC where it applies, training time and inference time, in one comparison table. An ML against DNN plot is mandatory. Then an error analysis of misclassified headlines.
-- The assignment's sample table also lists Logistic Regression and SVM. They are not tuned yet.
+- The assignment's sample table has Logistic Regression, Decision Tree, Random Forest, SVM, and **five DNN rows**: Mini-batch GD, Momentum, RMSProp, Adam and the best configuration. Logistic Regression and SVM are not tuned yet.
+- A training time comparison plot is also needed.
+- Decide whether the final DNN uses the 2,000 selected words or all the words (see notebook 05), before looking at the test set.
 - Idea to try: a separate score for **mixed headlines**, which contain strong words from two or more categories, to see if the DNN handles them better. Decide the rule for "mixed" before looking at the model scores, and report the result whichever model wins. This has not been tested.
 
-**Report and ZIP:** raw dataset, processed dataset, data collection code, preprocessing notebook, ML notebook, DNN notebook, optimization module, experimental results and report.
+**Report:** methodology, experiments, observations and conclusions. The PDF also asks for the data sources, how the data was collected and labelled, and privacy, ethical collection and the usage policies of the websites. Education is in the PDF's suggested labels for this topic but not in our data, so check with the teacher that five categories are fine.
+
+**ZIP:** raw dataset, processed dataset, data collection code, preprocessing notebook, ML notebook, DNN notebook, optimization module, experimental results and report.
 
 **Rule:** TensorFlow, Keras, PyTorch, JAX and scikit-learn's `MLPClassifier` are not allowed for the DNN. scikit-learn is fine for the other models and for calculating scores.
 
@@ -106,17 +126,17 @@ Open the project folder in Claude Code, attach the assignment PDF and the lab no
 ```text
 I am continuing a team mini project for UCS551: Punjabi News Classification.
 We classify Punjabi headlines into Agriculture, Business, Entertainment,
-Politics and Sports. Tasks 1 to 6 are done. I am working on Task 7 onwards.
+Politics and Sports. Tasks 1 to 7 are done. I am working on Task 8 onwards.
 
 First read HANDOFF.md and README.md, then notebooks/03_dnn_from_scratch.ipynb
-and notebooks/04_optimizers.ipynb. Look at notebooks 01 and 02 when you need their details. I have attached the
+and notebooks/05_dnn_tuning.ipynb. Look at the other notebooks when you need their details. I have attached the
 assignment PDF and our Neural Network lab notebook. If anything in HANDOFF.md
 disagrees with the PDF, follow the PDF and tell me.
 
 Rules:
 - Do not use the test set until the final evaluation (Task 9).
 - Use the existing split and feature files. Do not create new ones.
-- Do not change data/raw, scrapers, preprocessing or notebooks 01 to 04
+- Do not change data/raw, scrapers, preprocessing or notebooks 01 to 05
   without asking me.
 - Write the DNN and the optimizers with NumPy only. TensorFlow, Keras,
   PyTorch, JAX and MLPClassifier are not allowed.
@@ -132,6 +152,6 @@ How to work with me:
 - Report results honestly. If two models are about equal, say so.
 - When a task is finished, update the status in README.md and HANDOFF.md.
 
-Start with Task 7 (DNN tuning). Read the files, tell me in a few lines what you
-understood, and give me your plan for Task 7.
+Start with Task 8 (regularization). Read the files, tell me in a few lines what you
+understood, and give me your plan for Task 8.
 ```

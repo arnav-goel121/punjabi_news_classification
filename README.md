@@ -18,7 +18,7 @@ The goal is to predict the category of a Punjabi news headline: **Agriculture, B
 | 7 | DNN hyperparameter tuning | Done | `notebooks/05_dnn_tuning.ipynb` |
 | 8 | Regularization | Done | `notebooks/06_regularization.ipynb` |
 | 9 | Final evaluation on the test set, error analysis | Done | `notebooks/07_final_evaluation.ipynb` |
-| | Report | Draft ready, roll numbers missing | [Claude Doc](https://claude.ai/artifact/SY1uX5YPyYdfeRVzBttKn2) |
+| | Report | Done | `report/Project_Report.pdf` |
 
 To continue the work, read [HANDOFF.md](HANDOFF.md) first.
 
@@ -88,6 +88,7 @@ data/processed/
     features/               feature matrices, same row order as the splits
 notebooks/                  numbered in the order they run
     optimizers.py           optimization module, used from notebook 04 on
+report/                     the project report as PDF
 results/figures/            charts for the report
 results/tables/             result tables as CSV
 ```

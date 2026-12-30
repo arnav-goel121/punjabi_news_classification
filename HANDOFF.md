@@ -123,7 +123,7 @@ These numbers come from a separate check on the validation set and are not in a 
 
 This list was checked against the assignment PDF.
 
-**Report (draft ready):** it is a [Claude Doc](https://claude.ai/artifact/SY1uX5YPyYdfeRVzBttKn2) with methodology, experiments, observations and conclusions. Left to do: fill in the four roll numbers, read it, and export it as PDF or Word for the ZIP. The PDF also asks for the data sources, how the data was collected and labelled, and privacy, ethical collection and the usage policies of the websites. Education is in the PDF's suggested labels for this topic but not in our data, so check with the teacher that five categories are fine.
+**Report (done):** `report/Project_Report.pdf`. The editable version is a [Claude Doc](https://claude.ai/artifact/SY1uX5YPyYdfeRVzBttKn2). The PDF also asks for the data sources, how the data was collected and labelled, and privacy, ethical collection and the usage policies of the websites. Education is in the PDF's suggested labels for this topic but not in our data, so check with the teacher that five categories are fine.
 
 **ZIP:** raw dataset, processed dataset, data collection code, preprocessing notebook, ML notebook, DNN notebook, optimization module, experimental results and report.
 
@@ -144,8 +144,8 @@ Open the project folder in Claude Code, attach the assignment PDF and the lab no
 ```text
 I am continuing a team mini project for UCS551: Punjabi News Classification.
 We classify Punjabi headlines into Agriculture, Business, Entertainment,
-Politics and Sports. Tasks 1 to 9 are done and the report draft
-is ready. Only the final check and the ZIP are left.
+Politics and Sports. Tasks 1 to 9 and the report are done.
+Only a final check and the submission are left.
 
 First read HANDOFF.md and README.md, then notebooks/03_dnn_from_scratch.ipynb
 and notebooks/07_final_evaluation.ipynb. Look at the other notebooks when you need their details. I have attached the
@@ -172,6 +172,6 @@ How to work with me:
 - Report results honestly. If two models are about equal, say so.
 - When a task is finished, update the status in README.md and HANDOFF.md.
 
-Start with the final check and the ZIP. Read the files, tell me in a few
+Start with the final check. Read the files, tell me in a few
 lines what you understood, and give me your plan.
 ```

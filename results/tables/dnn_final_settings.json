@@ -1,0 +1,17 @@
+{
+ "layers": [
+  128
+ ],
+ "activation": "leaky_relu",
+ "weights": "xavier",
+ "optimizer": "Adam",
+ "learning rate": 0.0001,
+ "batch size": 16,
+ "momentum": 0.9,
+ "method": "Early stopping",
+ "dropout": 0,
+ "l1": 0,
+ "l2": 0,
+ "patience": 5,
+ "epochs": 100
+}

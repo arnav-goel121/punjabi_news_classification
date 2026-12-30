@@ -69,9 +69,35 @@ Bag of Words, word TF-IDF and character TF-IDF are compared first. Then four mod
 - Longer training only overfits: with 200 epochs the validation loss rises from 0.18 to 0.50.
 - **Features for the DNN** (basic network, average of 3 seeds): 2,000 Chi-square words 0.929, all 5,293 words 0.936, characters 0.935. All words had a lower validation loss for every seed.
 
+### Notebook 06: regularization (Task 8)
+- L1, L2, inverted dropout and early stopping, all from scratch, added to the chosen network of notebook 05. The gradient check passes for each of them.
+- The strengths were chosen by the validation loss after 100 epochs. Averages of 3 seeds, for the final network of each method:
+
+| Method | Strength | Epochs | Val loss | Val accuracy | Training time |
+|---|---|---|---|---|---|
+| None | - | 100 | 0.298 | 0.925 | 142 s |
+| L1 | 0.00001 | 100 | 0.225 | 0.930 | 143 s |
+| L2 | 0.0001 | 100 | 0.209 | 0.927 | 137 s |
+| Dropout | 0.8 | 100 | 0.191 | 0.930 | 143 s |
+| Early stopping | patience 5 | 38 | 0.182 | 0.931 | 53 s |
+| Dropout + early stopping | 0.8, patience 5 | 75 | 0.183 | 0.933 | 103 s |
+
+- **Early stopping is chosen.** It is equal to dropout + early stopping, but simpler and faster. The final settings are in `results/tables/dnn_final_settings.json`.
+- Regularization clearly reduces overfitting in long training, but it is not clearly better than stopping at the right epoch. Do not write that it made the network much more accurate.
+- Underfitting example for the report: L1 with 0.001 (`underfitting_overfitting.png`).
+
+### Notebook 07: final evaluation (Task 9)
+- The models and rules were fixed first, then the test set was used once. Nothing was changed after seeing the results.
+- Logistic Regression (`C=10`) and SVM (`C=1`, RBF) were tuned with 5-fold cross-validation on the training set.
+- The table is in README.md and `results/tables/final_results.csv`. **Our DNN has 0.933 accuracy** (75 mistakes of 1,125, 95% interval 0.919 to 0.948).
+- McNemar test against our DNN: **about equal** to Logistic Regression (p 0.59), SVM (0.15), Naive Bayes (0.18) and the other DNN rows. **Better** than Random Forest (0.002), K-NN and Decision Tree (below 0.001).
+- The DNN with all 5,293 words has 0.943, but p is 0.13, so do not write that it is proven better. It is an extra row and not our main DNN.
+- **Errors:** 21.7% of the headlines with 0 to 2 known words are wrong, against 3.1% with 9 or more. The largest group is Sports predicted as Entertainment (10). 72 of the 75 mistakes are shared with at least one machine learning model. Reasons and examples are in Step 7.
+- **Mixed headlines** (521): the DNN has 0.923 and Logistic Regression 0.919, so there is no proof that hidden layers help with them.
+
 ## 3. Things to know before changing anything
 
-- **Do not use the test set until Task 9.** Every choice so far was made with cross-validation or the validation set.
+- **The test set has been used. Do not change or choose any model because of its test score.** Every choice was made with cross-validation or the validation set.
 - **Do not make a new split.** All models must use the same files in `data/processed/splits/`. The feature files have the same row order.
 - **DNN data shape:** each column is one headline, so `X_train` is `(2000, 5250)` and `Y_train` is `(5, 5250)`. This is the lab's convention.
 - **The leftover batch is skipped.** 5,250 / 64 leaves 2 headlines. When that tiny batch was used, the training loss jumped from 0.07 to more than 5.
@@ -79,7 +105,7 @@ Bag of Words, word TF-IDF and character TF-IDF are compared first. Then four mod
 - **Training times** in notebook 04 were measured on a different computer from notebook 03, so do not compare the two.
 - **With RMSProp or Adam, use few epochs** (about 4) or early stopping. The validation loss doubles or triples by epoch 40.
 - **K-NN needs cosine distance.** Euclidean gives only about 0.6.
-- **The top four models are about equal.** The DNN is 4 headlines ahead of Random Forest out of 1,125. Do not write that one is clearly the best.
+- **The top models are about equal on the test set.** Do not write that one is clearly the best.
 
 ### Why the DNN does not win by a margin
 These numbers come from a separate check on the validation set and are not in a notebook:
@@ -97,15 +123,7 @@ These numbers come from a separate check on the validation set and are not in a 
 
 This list was checked against the assignment PDF.
 
-**Task 8. Regularization (next).** L1, L2, inverted dropout and early stopping, all from scratch, compared with the network without regularization. Use the training and validation loss curves to discuss overfitting and underfitting. A regularization comparison plot is needed.
-
-**Task 9. Final evaluation.** All models on the same test set, once: accuracy, precision, recall, macro and weighted F1, confusion matrix, ROC-AUC where it applies, training time and inference time, in one comparison table. An ML against DNN plot is mandatory. Then an error analysis of misclassified headlines.
-- The assignment's sample table has Logistic Regression, Decision Tree, Random Forest, SVM, and **five DNN rows**: Mini-batch GD, Momentum, RMSProp, Adam and the best configuration. Logistic Regression and SVM are not tuned yet.
-- A training time comparison plot is also needed.
-- Decide whether the final DNN uses the 2,000 selected words or all the words (see notebook 05), before looking at the test set.
-- Idea to try: a separate score for **mixed headlines**, which contain strong words from two or more categories, to see if the DNN handles them better. Decide the rule for "mixed" before looking at the model scores, and report the result whichever model wins. This has not been tested.
-
-**Report:** methodology, experiments, observations and conclusions. The PDF also asks for the data sources, how the data was collected and labelled, and privacy, ethical collection and the usage policies of the websites. Education is in the PDF's suggested labels for this topic but not in our data, so check with the teacher that five categories are fine.
+**Report (next):** methodology, experiments, observations and conclusions. The PDF also asks for the data sources, how the data was collected and labelled, and privacy, ethical collection and the usage policies of the websites. Education is in the PDF's suggested labels for this topic but not in our data, so check with the teacher that five categories are fine.
 
 **ZIP:** raw dataset, processed dataset, data collection code, preprocessing notebook, ML notebook, DNN notebook, optimization module, experimental results and report.
 
@@ -126,17 +144,18 @@ Open the project folder in Claude Code, attach the assignment PDF and the lab no
 ```text
 I am continuing a team mini project for UCS551: Punjabi News Classification.
 We classify Punjabi headlines into Agriculture, Business, Entertainment,
-Politics and Sports. Tasks 1 to 7 are done. I am working on Task 8 onwards.
+Politics and Sports. Tasks 1 to 9 are done. Only the report is left.
 
 First read HANDOFF.md and README.md, then notebooks/03_dnn_from_scratch.ipynb
-and notebooks/05_dnn_tuning.ipynb. Look at the other notebooks when you need their details. I have attached the
+and notebooks/07_final_evaluation.ipynb. Look at the other notebooks when you need their details. I have attached the
 assignment PDF and our Neural Network lab notebook. If anything in HANDOFF.md
 disagrees with the PDF, follow the PDF and tell me.
 
 Rules:
-- Do not use the test set until the final evaluation (Task 9).
+- The test set has been used once. Do not change or choose any model
+  because of its test score.
 - Use the existing split and feature files. Do not create new ones.
-- Do not change data/raw, scrapers, preprocessing or notebooks 01 to 05
+- Do not change data/raw, scrapers, preprocessing or notebooks 01 to 07
   without asking me.
 - Write the DNN and the optimizers with NumPy only. TensorFlow, Keras,
   PyTorch, JAX and MLPClassifier are not allowed.
@@ -152,6 +171,6 @@ How to work with me:
 - Report results honestly. If two models are about equal, say so.
 - When a task is finished, update the status in README.md and HANDOFF.md.
 
-Start with Task 8 (regularization). Read the files, tell me in a few lines what you
-understood, and give me your plan for Task 8.
+Start with the report. Read the files, tell me in a few lines what you
+understood, and give me your plan for the report.
 ```

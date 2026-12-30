@@ -18,7 +18,7 @@ The goal is to predict the category of a Punjabi news headline: **Agriculture, B
 | 7 | DNN hyperparameter tuning | Done | `notebooks/05_dnn_tuning.ipynb` |
 | 8 | Regularization | Done | `notebooks/06_regularization.ipynb` |
 | 9 | Final evaluation on the test set, error analysis | Done | `notebooks/07_final_evaluation.ipynb` |
-| | Report | **Next** | |
+| | Report | Draft ready, roll numbers missing | [Claude Doc](https://claude.ai/artifact/SY1uX5YPyYdfeRVzBttKn2) |
 
 To continue the work, read [HANDOFF.md](HANDOFF.md) first.
 
@@ -27,13 +27,13 @@ To continue the work, read [HANDOFF.md](HANDOFF.md) first.
 | Model | Accuracy | Macro F1 | ROC-AUC | Training time |
 |---|---|---|---|---|
 | DNN, best configuration, all 5,293 words (extra) | 0.943 | 0.943 | 0.996 | 110 s |
-| DNN, RMSProp | 0.934 | 0.934 | 0.995 | 1.2 s |
-| **DNN, best configuration** | **0.933** | **0.934** | **0.995** | **46 s** |
-| DNN, Adam | 0.932 | 0.932 | 0.995 | 1.5 s |
+| DNN, RMSProp | 0.934 | 0.935 | 0.995 | 1.2 s |
+| **DNN, best configuration** | **0.933** | **0.933** | **0.995** | **46 s** |
+| DNN, Adam | 0.932 | 0.932 | 0.994 | 1.5 s |
 | Logistic Regression | 0.930 | 0.930 | 0.994 | 0.1 s |
 | DNN, Momentum | 0.926 | 0.926 | 0.993 | 5.5 s |
 | DNN, Mini-batch GD | 0.925 | 0.926 | 0.994 | 4.0 s |
-| SVM | 0.924 | 0.925 | 0.986 | 3.2 s |
+| SVM | 0.924 | 0.925 | 0.985 | 3.2 s |
 | Naive Bayes | 0.924 | 0.924 | 0.993 | 0.01 s |
 | Random Forest | 0.909 | 0.910 | 0.990 | 5.6 s |
 | K-NN | 0.900 | 0.901 | 0.987 | 0.01 s |

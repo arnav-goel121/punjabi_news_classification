@@ -90,8 +90,8 @@ Bag of Words, word TF-IDF and character TF-IDF are compared first. Then four mod
 - The models and rules were fixed first, then the test set was used once. Nothing was changed after seeing the results.
 - Logistic Regression (`C=10`) and SVM (`C=1`, RBF) were tuned with 5-fold cross-validation on the training set.
 - The table is in README.md and `results/tables/final_results.csv`. **Our DNN has 0.933 accuracy** (75 mistakes of 1,125, 95% interval 0.919 to 0.948).
-- McNemar test against our DNN: **about equal** to Logistic Regression (p 0.59), SVM (0.15), Naive Bayes (0.18) and the other DNN rows. **Better** than Random Forest (0.002), K-NN and Decision Tree (below 0.001).
-- The DNN with all 5,293 words has 0.943, but p is 0.13, so do not write that it is proven better. It is an extra row and not our main DNN.
+- McNemar test against our DNN: **about equal** to Logistic Regression (p 0.58), SVM (0.15), Naive Bayes (0.18) and the other DNN rows. **Better** than Random Forest (0.002), K-NN and Decision Tree (below 0.001).
+- The DNN with all 5,293 words has 0.943, but p is 0.14, so do not write that it is proven better. It is an extra row and not our main DNN.
 - **Errors:** 21.7% of the headlines with 0 to 2 known words are wrong, against 3.1% with 9 or more. The largest group is Sports predicted as Entertainment (10). 72 of the 75 mistakes are shared with at least one machine learning model. Reasons and examples are in Step 7.
 - **Mixed headlines** (521): the DNN has 0.923 and Logistic Regression 0.919, so there is no proof that hidden layers help with them.
 
@@ -123,7 +123,7 @@ These numbers come from a separate check on the validation set and are not in a 
 
 This list was checked against the assignment PDF.
 
-**Report (next):** methodology, experiments, observations and conclusions. The PDF also asks for the data sources, how the data was collected and labelled, and privacy, ethical collection and the usage policies of the websites. Education is in the PDF's suggested labels for this topic but not in our data, so check with the teacher that five categories are fine.
+**Report (draft ready):** it is a [Claude Doc](https://claude.ai/artifact/SY1uX5YPyYdfeRVzBttKn2) with methodology, experiments, observations and conclusions. Left to do: fill in the four roll numbers, read it, and export it as PDF or Word for the ZIP. The PDF also asks for the data sources, how the data was collected and labelled, and privacy, ethical collection and the usage policies of the websites. Education is in the PDF's suggested labels for this topic but not in our data, so check with the teacher that five categories are fine.
 
 **ZIP:** raw dataset, processed dataset, data collection code, preprocessing notebook, ML notebook, DNN notebook, optimization module, experimental results and report.
 
@@ -144,7 +144,8 @@ Open the project folder in Claude Code, attach the assignment PDF and the lab no
 ```text
 I am continuing a team mini project for UCS551: Punjabi News Classification.
 We classify Punjabi headlines into Agriculture, Business, Entertainment,
-Politics and Sports. Tasks 1 to 9 are done. Only the report is left.
+Politics and Sports. Tasks 1 to 9 are done and the report draft
+is ready. Only the final check and the ZIP are left.
 
 First read HANDOFF.md and README.md, then notebooks/03_dnn_from_scratch.ipynb
 and notebooks/07_final_evaluation.ipynb. Look at the other notebooks when you need their details. I have attached the
@@ -171,6 +172,6 @@ How to work with me:
 - Report results honestly. If two models are about equal, say so.
 - When a task is finished, update the status in README.md and HANDOFF.md.
 
-Start with the report. Read the files, tell me in a few lines what you
-understood, and give me your plan for the report.
+Start with the final check and the ZIP. Read the files, tell me in a few
+lines what you understood, and give me your plan.
 ```

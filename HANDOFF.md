@@ -123,7 +123,7 @@ These numbers come from a separate check on the validation set and are not in a 
 
 This list was checked against the assignment PDF.
 
-**Report (done):** `report/Project_Report.pdf`. The editable version is a [Claude Doc](https://claude.ai/artifact/SY1uX5YPyYdfeRVzBttKn2). The PDF also asks for the data sources, how the data was collected and labelled, and privacy, ethical collection and the usage policies of the websites. Education is in the PDF's suggested labels for this topic but not in our data, so check with the teacher that five categories are fine.
+**Report (done):** `report/Project_Report.pdf`. The PDF also asks for the data sources, how the data was collected and labelled, and privacy, ethical collection and the usage policies of the websites. Education is in the PDF's suggested labels for this topic but not in our data, so check with the teacher that five categories are fine.
 
 **ZIP:** raw dataset, processed dataset, data collection code, preprocessing notebook, ML notebook, DNN notebook, optimization module, experimental results and report.
 

@@ -14,8 +14,8 @@ The goal is to predict the category of a Punjabi news headline: **Agriculture, B
 | 3 | Feature matrices and feature selection | Done | `notebooks/01_preprocessing.ipynb`, Step 2 of `02_ml_models.ipynb` |
 | 4 | K-NN, Naive Bayes, Decision Tree, Random Forest, with tuning | Done | `notebooks/02_ml_models.ipynb` |
 | 5 | Deep neural network from scratch | Done | `notebooks/03_dnn_from_scratch.ipynb` |
-| 6 | Six optimizers from scratch | **Next** | |
-| 7 | DNN hyperparameter tuning | To do | |
+| 6 | Six optimizers from scratch | Done | `notebooks/optimizers.py`, `notebooks/04_optimizers.ipynb` |
+| 7 | DNN hyperparameter tuning | **Next** | |
 | 8 | Regularization | To do | |
 | 9 | Final evaluation on the test set, error analysis | To do | |
 | | Report | To do | |
@@ -34,6 +34,8 @@ To continue the work, read [HANDOFF.md](HANDOFF.md) first.
 
 The first four are about equal. The test set has not been used yet.
 
+**Optimizers (Task 6):** SGD, Mini-batch GD, Momentum, RMSProp and Adam all reach about 0.93 validation accuracy in 40 epochs. RMSProp and Adam get there fastest (best epoch 4). Batch GD makes only 40 updates in that time and stays at 0.75, but also reaches 0.93 when it gets 1000 epochs.
+
 ## Setup
 
 Tested with Python 3.13 on Windows.
@@ -44,7 +46,7 @@ pip install -r requirements.txt
 
 ## Running the notebooks
 
-Open them in VS Code or Jupyter and run them in order. Each takes about 3 to 4 minutes. The notebooks read files using `../data/...`, so they must run from inside the `notebooks/` folder. VS Code and Jupyter do this automatically.
+Open them in VS Code or Jupyter and run them in order. Notebooks 01 to 03 take about 3 to 4 minutes each. Notebook 04 takes about 30 minutes, because SGD is slow. The notebooks read files using `../data/...`, so they must run from inside the `notebooks/` folder. VS Code and Jupyter do this automatically.
 
 All outputs are already saved in the repo, so any notebook can also be run on its own.
 
@@ -62,6 +64,7 @@ data/processed/
     splits/                 train (5,250), validation (1,125), test (1,125)
     features/               feature matrices, same row order as the splits
 notebooks/                  numbered in the order they run
+    optimizers.py           optimization module, used by notebook 04
 results/figures/            charts for the report
 results/tables/             result tables as CSV
 ```

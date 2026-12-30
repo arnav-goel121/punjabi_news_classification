@@ -35,6 +35,24 @@ Bag of Words, word TF-IDF and character TF-IDF are compared first. Then four mod
 - The gradient check passes for all four activations.
 - Tanh, ReLU and Leaky ReLU are about equal. Sigmoid hardly learns in 40 epochs. Xavier and He are equal. Random x 0.01 does not learn.
 
+### Notebook 04: optimizers (Task 6)
+- The update rules are in `notebooks/optimizers.py` (the optimization module, NumPy only). Each rule was checked against a calculation by hand.
+- With the settings of notebook 03, the new training loop gives exactly the same losses.
+- Same network, same starting weights (seed 3), 40 epochs. The learning rate of each optimizer was chosen on the validation set.
+
+| Optimizer | Learning rate | Updates | Training time | Best epoch | Val loss (best) | Val accuracy (best) | Val loss (epoch 40) |
+|---|---|---|---|---|---|---|---|
+| Batch GD | 0.5 | 40 | 4 s | 40 | 1.479 | 0.753 | 1.479 |
+| SGD | 0.01 | 210,000 | 257 s | 3 | 0.212 | 0.931 | 0.378 |
+| Mini-batch GD | 0.2 | 3,280 | 10 s | 18 | 0.198 | 0.932 | 0.217 |
+| Momentum | 0.01 | 3,280 | 11 s | 24 | 0.204 | 0.931 | 0.213 |
+| RMSProp | 0.001 | 3,280 | 13 s | 4 | 0.192 | 0.929 | 0.597 |
+| Adam | 0.001 | 3,280 | 18 s | 4 | 0.190 | 0.928 | 0.399 |
+
+- **Apart from Batch GD they are about equal in accuracy.** They differ in speed and stability. This held for 3 seeds.
+- Batch GD is behind only because it makes 1 update per epoch. With 1000 epochs it reaches 0.934.
+- RMSProp and Adam overfit after about epoch 4. SGD is the least stable.
+
 ## 3. Things to know before changing anything
 
 - **Do not use the test set until Task 9.** Every choice so far was made with cross-validation or the validation set.
@@ -42,6 +60,8 @@ Bag of Words, word TF-IDF and character TF-IDF are compared first. Then four mod
 - **DNN data shape:** each column is one headline, so `X_train` is `(2000, 5250)` and `Y_train` is `(5, 5250)`. This is the lab's convention.
 - **The leftover batch is skipped.** 5,250 / 64 leaves 2 headlines. When that tiny batch was used, the training loss jumped from 0.07 to more than 5.
 - **A learning rate of 0.5 was unstable** for the ReLU network with plain mini-batch updates.
+- **Training times** in notebook 04 were measured on a different computer from notebook 03, so do not compare the two.
+- **With RMSProp or Adam, use few epochs** (about 4) or early stopping. The validation loss doubles or triples by epoch 40.
 - **K-NN needs cosine distance.** Euclidean gives only about 0.6.
 - **The top four models are about equal.** The DNN is 4 headlines ahead of Random Forest out of 1,125. Do not write that one is clearly the best.
 
@@ -59,14 +79,7 @@ These numbers come from a separate check on the validation set and are not in a 
 
 ## 4. What is left
 
-**Task 6. Optimizers (next).** Write Batch GD, SGD, Mini-batch GD, Momentum, RMSProp and Adam from scratch. All must use the same architecture, starting weights and data split. Compare convergence, training time, number of updates, training and validation loss, performance and stability. An optimizer comparison plot is mandatory.
-- The submission needs a separate **optimization module**, so put the optimizers in a `.py` file (for example `optimizers.py`) and import it in `notebooks/04_optimizers.ipynb`.
-- Reuse the functions in notebook 03. Only `update_parameters` has to change.
-- Mini-batch GD is already done: it is the DNN of notebook 03.
-- SGD updates the weights 5,250 times in one epoch, so time one epoch before choosing the number of epochs.
-- Optimizers need different learning rates. Choose them on the validation set and report them.
-
-**Task 7. DNN tuning.** Our own search procedure, based on validation results: number of layers (try 1, 2 and 3 hidden layers), neurons, activation, learning rate, batch size and epochs. Learning rate and batch size plots are needed.
+**Task 7. DNN tuning (next).** Our own search procedure, based on validation results: number of layers (try 1, 2 and 3 hidden layers), neurons, activation, learning rate, batch size and epochs. Learning rate and batch size plots are needed. Notebook 04 has the training loop, which takes the optimizer as an input. Adam with learning rate 0.001 is a fast starting point.
 
 **Task 8. Regularization.** L1, L2, inverted dropout and early stopping, compared with the network without regularization. Plot training and validation loss.
 
@@ -93,17 +106,17 @@ Open the project folder in Claude Code, attach the assignment PDF and the lab no
 ```text
 I am continuing a team mini project for UCS551: Punjabi News Classification.
 We classify Punjabi headlines into Agriculture, Business, Entertainment,
-Politics and Sports. Tasks 1 to 5 are done. I am working on Task 6 onwards.
+Politics and Sports. Tasks 1 to 6 are done. I am working on Task 7 onwards.
 
-First read HANDOFF.md and README.md, then notebooks/03_dnn_from_scratch.ipynb.
-Look at notebooks 01 and 02 when you need their details. I have attached the
+First read HANDOFF.md and README.md, then notebooks/03_dnn_from_scratch.ipynb
+and notebooks/04_optimizers.ipynb. Look at notebooks 01 and 02 when you need their details. I have attached the
 assignment PDF and our Neural Network lab notebook. If anything in HANDOFF.md
 disagrees with the PDF, follow the PDF and tell me.
 
 Rules:
 - Do not use the test set until the final evaluation (Task 9).
 - Use the existing split and feature files. Do not create new ones.
-- Do not change data/raw, scrapers, preprocessing or notebooks 01 to 03
+- Do not change data/raw, scrapers, preprocessing or notebooks 01 to 04
   without asking me.
 - Write the DNN and the optimizers with NumPy only. TensorFlow, Keras,
   PyTorch, JAX and MLPClassifier are not allowed.
@@ -119,6 +132,6 @@ How to work with me:
 - Report results honestly. If two models are about equal, say so.
 - When a task is finished, update the status in README.md and HANDOFF.md.
 
-Start with Task 6 (optimizers). Read the files, tell me in a few lines what you
-understood, and give me your plan for Task 6.
+Start with Task 7 (DNN tuning). Read the files, tell me in a few lines what you
+understood, and give me your plan for Task 7.
 ```
